@@ -1,0 +1,6 @@
+{
+  "name": "The Cookie House",
+  "description": "Real Taste, Real Happiness — Homemade cookies, fudgy brownies, cupcakes, and artisan chocolates baked fresh with love. Order directly on WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

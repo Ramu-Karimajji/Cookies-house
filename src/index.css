@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Caveat", cursive;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --color-cocoa-950: #150b07;
+  --color-cocoa-900: #1a0f0a;
+  --color-cocoa-850: #23140d;
+  --color-cocoa-800: #2b1810;
+  --color-cocoa-700: #3a2116;
+  --color-cocoa-600: #523020;
+
+  --color-gold-300: #f9d876;
+  --color-gold-400: #f2b93b;
+  --color-gold-500: #daa544;
+  --color-caramel-500: #c98228;
+  --color-caramel-600: #a46418;
+
+  --color-cream-50: #fdf8ef;
+  --color-cream-100: #fbf3e4;
+  --color-cream-200: #ecdcc2;
+  --color-oat-300: #d8c3a5;
+  --color-oat-400: #b89f80;
+}
+
+@layer base {
+  html {
+    background-color: #1a0f0a;
+    color: #fbf3e4;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #1a0f0a;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #f2b93b;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.bakery-glow {
+  box-shadow: 0 18px 45px -20px rgba(242, 185, 59, 0.28);
+}
+
+.bakery-card-shadow {
+  box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.65);
+}
+
+.golden-rule {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(242, 185, 59, 0.55) 50%,
+    transparent 100%
+  );
+  height: 1px;
+}
+
+.subtle-grain {
+  background-image: radial-gradient(
+    rgba(242, 185, 59, 0.04) 1px,
+    transparent 0
+  );
+  background-size: 28px 28px;
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.5s ease-in-out infinite;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle,
+  .animate-fade-slide {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
